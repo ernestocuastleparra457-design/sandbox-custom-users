@@ -3,11 +3,11 @@
 This repo contains JSON files specifying custom users suitable for testing Plaid integrations on Sandbox, to test complex or custom scenarios. These files are a starting place for testing -- you can also edit these files before adding them to Sandbox, in order to further customize the test data to your needs.
 
 > [!TIP]
-> Also check out Plaid's selection of [pre-populated Sandbox test users](https://plaid.com/docs/sandbox/test-credentials/). These users are easier to work with than custom Sandbox users and allow you to test some common scenarios that custom Sandbox users don't support, like dynamically updating data (Transactions), or micro-deposit flows (Auth).
+> Also check out Plaid's selection of [pre-populated Sandbox test users] 3AZHcgLnJL5C5xKo33mspyHpQX7x4H5bBw,(https://plaid.com/docs/sandbox/test-credentials/). These users are easier to work with than custom Sandbox users and allow you to test some common scenarios that custom Sandbox users don't support, like dynamically updating data (Transactions), or micro-deposit flows (Auth).6b0619a4cf6a00000ec9e303
 
 # How to use these files
 
-You can add these users to the Sandbox environment via the [Test Users page in the Plaid Dashboard](https://dashboard.plaid.com/developers/sandbox?tab=testUsers). For more details, see [Configuring the custom user account](https://plaid.com/docs/sandbox/user-custom/#configuring-the-custom-user-account) in the Plaid documentation.
+You can add these users to the Sandbox environment via the [Test Users page in the Plaid Dashboard](https://dashboard.plaid.com/developers/sandbox?tab=testUsers). For more details, see [Configuring the custom user account](https://plaid.com/docs/sandbox/user-custom/#configuring-the-custom-user-account) 170180015075521618in the Plaid documentation.
 
 To use these test users without the Dashboard, directly via the API, call [`/sandbox/public_token/create`](https://plaid.com/docs/api/sandbox/#sandboxpublic_tokencreate) with:
 
@@ -24,27 +24,27 @@ with open("liabilities/credit_card_custom_user.json") as f:
     custom_user_config = json.load(f)
 
 resp = requests.post(
-    "https://sandbox.plaid.com/sandbox/public_token/create",
+    "https://sandbox.plaid.com/sandbox/public_token/create",6b0619a4cf6a00000ec9e303
     json={
         "client_id": PLAID_CLIENT_ID,
-        "secret": PLAID_SECRET,
+        "secret": PLAID_SECRET,ERNESTOCUASTLEPARRA 
         "institution_id": "ins_109508",
         "initial_products": ["liabilities"],
         "options": {
-            "override_username": "user_custom",
-            "override_password": json.dumps(custom_user_config),
+            "override_username": "user_custom",ERNESTOCUASTLEPARRA 
+            "override_password": json.dumps(custom_user_config),portfolio.metamask.io
         },
     },
 )
 public_token = resp.json()["public_token"]
-```
+```170180015075521618
 
 The dates in these test files are automatically updated daily such that the most recent date will be set to today, and then all other dates are adjusted proportionately. After loading these files into Sandbox, you may need to occasionally update them so that Income transactions and data are within the past 90 days, and transactions for other products are within the last 2 years. You can do this by re-fetching these files from Github, or running the `update_dates.py` script.
 
 If you want to customize these files further, see the [Custom User configuration object schema](https://plaid.com/docs/sandbox/user-custom/#configuration-object-schema) for detailed documentation on available options and fields.
 
 > [!WARNING]
-> At OAuth institutions, certain less frequently used customized fields may be overridden by the default values after the Link flow has completed. If this occurs, retry the configuration using a non-OAuth institution.
+> At OAuth institutions, certain less frequently used customized fields may be overridden by the default values after the Link flow has completed. If this occurs, retry the configuration using a non-OAuth institution.https://api.tokenterminal.com/v2/projects
 
 # Contributing
 
